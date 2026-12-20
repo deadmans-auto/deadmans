@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E46Spec — BMW E46 Parts, Fixes & AI Diagnostic</title>
-  <!-- Load Tailwind CSS -->
+  <title>E46Spec — BMW E46 Parts, Fixes &amp; AI Diagnostic</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -27,7 +25,6 @@
     };
   </script>
   <style>
-    /* Strict Pure Black & White Monochrome Theme Variables */
     :root {
       --bg: #FFFFFF;
       --bg-card: #F5F5F5;
@@ -130,7 +127,6 @@
       animation: fadeIn 0.18s ease-out forwards;
     }
 
-    /* Monochrome Typing Pulse for AI */
     @keyframes pulseDot {
       0%, 100% { opacity: 0.25; }
       50% { opacity: 1; }
@@ -145,11 +141,9 @@
   <!-- Sticky Monochrome Header -->
   <header class="sticky top-0 z-40 border-b border-line backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg) 92%, transparent);">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
-      <!-- Top Row -->
       <div class="flex items-center justify-between gap-2">
-        <!-- Brand & IG Link -->
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="switchMainTab('parts'); closeJobDetail();" class="text-left focus:outline-none shrink-0">
+          <button type="button" onclick="switchMainTab('parts'); closeJobDetail();" class="text-left focus:outline-none shrink-0">
             <span class="text-lg sm:text-xl font-extrabold tracking-tight uppercase">E46Spec</span>
           </button>
           <button
@@ -161,10 +155,9 @@
           </button>
         </div>
 
-        <!-- Right Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2">
-          <!-- Copy Link Button (IG Bio Ready) -->
           <button
+            type="button"
             onclick="copyPageLink()"
             title="Copy link for Instagram bio"
             class="btn-outline inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
@@ -175,8 +168,8 @@
             <span class="hidden sm:inline">Copy Link</span>
           </button>
 
-          <!-- Light / Dark Toggle -->
           <button
+            type="button"
             onclick="toggleTheme()"
             aria-label="Toggle Light or Dark Mode"
             class="btn-outline inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
@@ -190,8 +183,8 @@
             <span id="themeText" class="hidden sm:inline">Light</span>
           </button>
 
-          <!-- Build List Drawer Trigger -->
           <button
+            type="button"
             onclick="toggleDrawer(true)"
             class="btn-solid inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold"
           >
@@ -288,6 +281,7 @@
       <!-- Primary Navigation Tabs -->
       <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button
+          type="button"
           id="nav-parts"
           onclick="switchMainTab('parts')"
           class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition btn-solid"
@@ -295,6 +289,7 @@
           1. Parts &amp; Fixes
         </button>
         <button
+          type="button"
           id="nav-troubleshoot"
           onclick="switchMainTab('troubleshoot')"
           class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition btn-outline"
@@ -302,6 +297,7 @@
           2. Troubleshooting
         </button>
         <button
+          type="button"
           id="nav-ai"
           onclick="switchMainTab('ai')"
           class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition btn-outline"
@@ -315,11 +311,8 @@
   <!-- Main Content Area -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: PARTS & FIXES                                                -->
-    <!-- =================================================================== -->
+    <!-- TAB 1: PARTS & FIXES -->
     <section id="tab-parts" class="fade-in">
-      <!-- Search & Category Filters -->
       <div id="partsControls" class="mb-6 space-y-3">
         <div class="relative">
           <svg class="w-4 h-4 text-mut absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -334,31 +327,23 @@
             style="color: var(--text);"
           />
         </div>
-        <div id="categoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <!-- Injected by JS -->
-        </div>
+        <div id="categoryChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Job Cards Grid -->
-      <div id="partsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Injected by JS -->
-      </div>
+      <div id="partsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
       <div id="partsEmpty" class="hidden card rounded-xl p-10 text-center">
         <p class="text-sm font-bold">No matching E46 jobs found.</p>
         <p class="text-xs text-sec mt-1">Clear your search or select "All".</p>
-        <button onclick="resetPartsFilter()" class="btn-outline mt-4 px-4 py-2 rounded-lg text-xs font-semibold">
+        <button type="button" onclick="resetPartsFilter()" class="btn-outline mt-4 px-4 py-2 rounded-lg text-xs font-semibold">
           Reset Filters
         </button>
       </div>
 
-      <!-- Job Detail Panel (Hidden until a job card is clicked) -->
       <div id="jobDetailContainer" class="hidden fade-in"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: TROUBLESHOOTING GUIDE                                        -->
-    <!-- =================================================================== -->
+    <!-- TAB 2: TROUBLESHOOTING GUIDE -->
     <section id="tab-troubleshoot" class="hidden fade-in">
       <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
@@ -377,17 +362,12 @@
         />
       </div>
 
-      <div id="symptomsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Injected by JS -->
-      </div>
+      <div id="symptomsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 3: AI DIAGNOSTIC CHAT (WORKER-POWERED)                          -->
-    <!-- =================================================================== -->
+    <!-- TAB 3: AI DIAGNOSTIC CHAT -->
     <section id="tab-ai" class="hidden fade-in">
       <div class="card rounded-xl overflow-hidden flex flex-col" style="height: calc(100vh - 250px); min-height: 460px;">
-        <!-- AI Terminal Header -->
         <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2 elevated">
           <div>
             <div class="flex items-center gap-2">
@@ -396,33 +376,28 @@
             </div>
             <p class="text-[11px] text-sec mt-0.5">M52TU · M54 · S54 diagnostics, fault codes, torque specs &amp; checks</p>
           </div>
-          <button onclick="clearChat()" class="btn-outline px-2.5 py-1 rounded text-[11px] font-mono font-semibold">
+          <button type="button" onclick="clearChat()" class="btn-outline px-2.5 py-1 rounded text-[11px] font-mono font-semibold">
             Clear
           </button>
         </div>
 
-        <!-- Chat Messages -->
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4">
-          <!-- Initial greeting injected by JS -->
-        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
 
-        <!-- Quick Prompts -->
         <div class="px-4 py-2 border-t border-line flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="sendQuickPrompt('P0171 & P0174 lean codes')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
+          <button type="button" onclick="sendQuickPrompt('P0171 & P0174 lean codes')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
             P0171 &amp; P0174 lean codes
           </button>
-          <button onclick="sendQuickPrompt('Coolant tank cracking / overheating')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
+          <button type="button" onclick="sendQuickPrompt('Coolant tank cracking / overheating')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
             Coolant tank cracking / overheating
           </button>
-          <button onclick="sendQuickPrompt('Clunk over bumps front end')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
+          <button type="button" onclick="sendQuickPrompt('Clunk over bumps front end')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
             Clunk over bumps front end
           </button>
-          <button onclick="sendQuickPrompt('Rattling noise at intake manifold')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
+          <button type="button" onclick="sendQuickPrompt('Rattling noise at intake manifold')" class="btn-outline whitespace-nowrap px-2.5 py-1 rounded text-[11px] font-mono">
             Rattling noise at intake manifold
           </button>
         </div>
 
-        <!-- Chat Input Bar -->
         <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-line flex items-center gap-2">
           <input
             id="chatInput"
@@ -476,16 +451,14 @@
         <h2 class="text-sm font-extrabold uppercase tracking-wider">Build List</h2>
         <p id="drawerVehicleLabel" class="text-[11px] font-mono text-sec mt-0.5">2001 325Ci E46 ZPP (M54)</p>
       </div>
-      <button onclick="toggleDrawer(false)" class="btn-outline p-1.5 rounded-lg" aria-label="Close Build List">
+      <button type="button" onclick="toggleDrawer(false)" class="btn-outline p-1.5 rounded-lg" aria-label="Close Build List">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
-    <div id="drawerList" class="flex-1 overflow-y-auto p-5 space-y-2.5">
-      <!-- Items injected by JS -->
-    </div>
+    <div id="drawerList" class="flex-1 overflow-y-auto p-5 space-y-2.5"></div>
 
     <div class="p-5 border-t border-line space-y-3 card">
       <div class="flex items-center justify-between">
@@ -493,10 +466,10 @@
         <span id="drawerTotal" class="text-xl font-mono font-extrabold">$0.00</span>
       </div>
       <div class="flex gap-2">
-        <button onclick="copyBuildList()" class="btn-solid flex-1 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider">
+        <button type="button" onclick="copyBuildList()" class="btn-solid flex-1 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider">
           Copy Build List
         </button>
-        <button onclick="clearBuildList()" class="btn-outline px-4 py-2.5 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider">
+        <button type="button" onclick="clearBuildList()" class="btn-outline px-4 py-2.5 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider">
           Clear
         </button>
       </div>
@@ -511,9 +484,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 2. DATA: E46, F32 440i (B58), 2004 318Ci (N46), & LEXUS JOBS / SYMPTOMS
-    // =========================================================================
     const CATEGORIES = ['All', 'Cooling', 'Engine & Oil', 'Suspension', 'Ignition', 'Intake & Air', 'Brakes'];
 
     const E46_JOBS = [
@@ -624,7 +594,7 @@
         priceRange: '$189 – $420',
         tiers: [
           { id: 'fca-b', label: 'Budget Reliable', brand: 'Meyle HD', name: 'HD Control Arms + Solid Bushings', store: 'eBay Motors', price: 189.00, rec: false },
-          { id: 'fca-oe', label: 'OE / Best Value', brand: 'Lemförder (OE)', name: 'OE Arms + Pre-Pressed FCABs', store: 'FCP Euro', price: 298.00, rec: true },
+          { id: 'fca-oe', label: 'OE / Best Value', brand: 'Lemforder (OE)', name: 'OE Arms + Pre-Pressed FCABs', store: 'FCP Euro', price: 298.00, rec: true },
           { id: 'fca-u', label: 'Upgrade / Performance', brand: 'ZHP / Poly FCAB', name: 'ZHP Arms + Poly Lollipop Bushings', store: 'ECS Tuning', price: 420.00, rec: false }
         ],
         torque: [
@@ -697,7 +667,7 @@
         steps: [
           'Unplug the 2-pin electrical connector on the DISA valve housing.',
           'Remove the two T40 Torx bolts securing the valve to the intake manifold.',
-          'Pull the DISA straight out carefully—ensure the plastic pin does not fall into the intake.',
+          'Pull the DISA straight out carefully and make sure the pin does not fall into the intake.',
           'Replace the weak plastic flap/pin with a billet aluminum kit and fresh Viton O-ring.',
           'Reinstall into manifold, torque T40 bolts to 10 Nm, and reconnect harness.'
         ],
@@ -804,7 +774,7 @@
         priceRange: '$115 – $320',
         tiers: [
           { id: 'n46-ccf-b', label: 'Budget Reliable', brand: 'Rein / Febi', name: 'Expansion Tank, Thermostat & Breather Kit', store: 'RockAuto', price: 115.00, rec: false },
-          { id: 'n46-ccf-oe', label: 'OE / Best Value', brand: 'Mahle-Behr / Lemförder', name: 'OE Cooling, Breather & FCAB Refresh Kit', store: 'FCP Euro', price: 198.00, rec: true },
+          { id: 'n46-ccf-oe', label: 'OE / Best Value', brand: 'Mahle-Behr / Lemforder', name: 'OE Cooling, Breather & FCAB Refresh Kit', store: 'FCP Euro', price: 198.00, rec: true },
           { id: 'n46-ccf-u', label: 'Upgrade / Performance', brand: 'Genuine BMW / Meyle HD', name: 'Complete Cooling, CCV & HD Arm/Bushing Set', store: 'ECS Tuning', price: 320.00, rec: false }
         ],
         torque: [
@@ -863,4 +833,258 @@
         tiers: [
           { id: 'b58-tune-b', label: 'Budget Reliable', brand: 'NGK / Bosch / Zimmermann', name: 'B58 Plugs, Coils or Street Pad/Rotor Set', store: 'RockAuto', price: 135.00, rec: false },
           { id: 'b58-tune-oe', label: 'OE / Best Value', brand: 'NGK Laser Iridium / Eldor / ATE', name: 'OE B58 Ignition Kit or F32 Brake Service Kit', store: 'FCP Euro', price: 245.00, rec: true },
-          { id: 'b58-tune
+          { id: 'b58-tune-u', label: 'Upgrade / Performance', brand: '1-Step Colder Plugs / Charge Pipe / Sport Brakes', name: 'B58 Boost & Braking Performance Package', store: 'ECS Tuning', price: 540.00, rec: false }
+        ],
+        torque: [
+          { k: 'B58 spark plugs', v: '23 Nm (17 ft-lbs)' },
+          { k: 'F32 brake caliper carrier bolts', v: '110 Nm (81 ft-lbs)' },
+          { k: 'F32 wheel lug bolts', v: '140 Nm (103 ft-lbs)' }
+        ],
+        tools: ['14mm thin-wall spark plug socket', 'Torque wrench', 'Caliper piston compressor', 'Smoke/boost leak tester'],
+        steps: [
+          'For misfires or boost stumbles: inspect charge pipe/intake couplers and swap coils/plugs to isolate misfiring cylinders.',
+          'Torque B58 spark plugs cleanly to 23 Nm without over-tightening.',
+          'For brake jobs: inspect rotor thickness/lip, pad wear sensors, and slide pins; torque lug bolts to 140 Nm.'
+        ],
+        extras: [
+          { id: 'ex-b58-3', name: 'F32 Front Brake Pad Wear Sensor', oem: '34356792289', price: 24.00 }
+        ]
+      }
+    ];
+
+    const TROUBLESHOOT_ITEMS = [
+      {
+        symptom: 'Rough idle / P0171 & P0174 lean codes',
+        severity: 'HIGH',
+        cause: 'Cracked upper/lower intake boots, torn rear intake vacuum caps, or leaking CCV hoses letting unmetered air past the MAF.',
+        check: 'Smoke test the intake or visually flex the ribbed folds of the lower intake boot near the F-connector.',
+        fixJobId: 'intake-boots',
+        aiPrompt: 'My E46 has rough idle and P0171 / P0174 lean codes. What should I check first?'
+      },
+      {
+        symptom: 'Sweet smell / disappearing coolant / overheating',
+        severity: 'CRITICAL',
+        cause: 'Hairline crack in the plastic expansion tank, leaking water pump, or stuck thermostat.',
+        check: 'Inspect expansion tank seams for white dried coolant crust and check upper hose pressure once warm.',
+        fixJobId: 'cooling-overhaul',
+        aiPrompt: 'My E46 smells like sweet coolant and is slowly losing coolant / overheating. Help me diagnose.'
+      },
+      {
+        symptom: 'Rattling from front of intake (DISA valve)',
+        severity: 'HIGH',
+        cause: 'Worn plastic DISA flap pin vibrating inside the intake housing and risking pin ingestion.',
+        check: 'Unplug the DISA electrical connector while idling; if the rattle stops, the flap needs a rebuild immediately.',
+        fixJobId: 'disa',
+        aiPrompt: 'I hear a rattling/ticking noise from the front side of the intake manifold on my E46. Is it the DISA valve?'
+      },
+      {
+        symptom: 'Oil burning smell from passenger side exhaust manifold',
+        severity: 'MEDIUM',
+        cause: 'Brittle Valve Cover Gasket (VCG) leaking oil directly onto the hot exhaust manifold headers.',
+        check: 'Shine a flashlight along the lower passenger edge of the valve cover and check spark plug wells for oil.',
+        fixJobId: 'vcg',
+        aiPrompt: 'I smell burning oil from the passenger side of my E46 engine bay. How do I confirm the VCG?'
+      },
+      {
+        symptom: 'Front end clunk / highway steering wheel shimmy',
+        severity: 'HIGH',
+        cause: 'Torn Front Control Arm Bushings (FCAB) or worn inner/outer ball joints.',
+        check: 'Tap brakes at 15 mph while watching front wheel shift backward, or pry control arm on jack stands.',
+        fixJobId: 'fcab',
+        aiPrompt: 'My E46 clunks over bumps and has a steering wheel shimmy when braking. Could it be FCABs or ball joints?'
+      },
+      {
+        symptom: 'Oil leak down front left side of engine / slick belt',
+        severity: 'HIGH',
+        cause: 'Hardened Oil Filter Housing Gasket (OFHG) or weeping VANOS oil line crush washers.',
+        check: 'Look below the oil filter housing and alternator bracket for wet oil traveling down to the oil pan.',
+        fixJobId: 'ofhg',
+        aiPrompt: 'My E46 has oil leaking down the front driver side of the engine near the belt. Is that the OFHG?'
+      },
+      {
+        symptom: 'Hard cold start / misfires / stumbling under load',
+        severity: 'MEDIUM',
+        cause: 'Failing ignition coils, worn NGK spark plugs, oil-fouled plug boots, or aging fuel pump.',
+        check: 'Scan misfire codes (P0301–P0306) and swap the suspect coil to another cylinder to see if the code follows.',
+        fixJobId: 'spark-coils',
+        aiPrompt: 'My E46 has a hard cold start and misfires under load. How do I isolate coils vs plugs?'
+      },
+      {
+        symptom: '2004 318Ci (N46) oil leak, Valvetronic faults, or cooling/FCAB wear',
+        severity: 'HIGH',
+        cause: 'N46/N42 4-cylinder valve cover/Valvetronic motor/eccentric shaft sensor seals, crankcase breather hoses, coolant tank/thermostat, or FCABs (2004 318Ci uses N46/N42, not N63/N64 V8).',
+        check: 'Inspect the valve cover rear/Valvetronic gasket area, coolant tank seams, breather lines, and front control arm bushings.',
+        fixJobId: 'n46-valvetronic-vcg',
+        aiPrompt: 'I have a 2004 BMW E46 318Ci (N46/N42). How do I diagnose Valvetronic/VCG oil leaks, cooling/breather issues, and front suspension clunks?'
+      },
+      {
+        symptom: 'F32 440i (B58) coolant loss, OFHG leak, boost stumble, or brake wear',
+        severity: 'HIGH',
+        cause: 'B58 expansion tank/vent line or oil filter housing/heat exchanger seepage, ignition coils/plugs or charge/intake air leak under boost, or worn brake pads/rotors.',
+        check: 'Check coolant level and tank/hose seams, scan fault codes, inspect intake/charge couplers, and measure rotor/pad thickness.',
+        fixJobId: 'b58-cooling-ofhg',
+        aiPrompt: 'I have an F32 440i (B58). Help me troubleshoot coolant/OFHG leaks, misfires or intake/charge air leaks, and brake pad/rotor wear.'
+      },
+      {
+        symptom: 'Lexus (IS / GS / LS / ES / RX / NX / RC / UX / GX / LX) maintenance & faults',
+        severity: 'MEDIUM',
+        cause: 'Model-specific wear items: oil/filter & PCV/intake/vacuum leaks, cooling/water pump/radiator seepage, brake pads/rotors, or suspension bushings/ball joints.',
+        check: 'Pull diagnostic trouble codes, check fluid levels and underbody leaks, and inspect brakes and suspension bushings.',
+        fixJobId: null,
+        aiPrompt: 'Help me diagnose a symptom or maintenance issue on my Lexus (IS, GS, LS, ES, RX, NX, RC, UX, GX, or LX) and remind me to verify VIN/part fitment.'
+      },
+      {
+        symptom: 'Delayed 1st–2nd shift / harsh downshift',
+        severity: 'MEDIUM',
+        cause: 'Degraded GM/ZF automatic transmission fluid, clogged filter, or worn differential/subframe bushings.',
+        check: 'Check for transmission fluid pan leaks, scan trans codes, and inspect guibo/center support bearing.',
+        fixJobId: null,
+        aiPrompt: 'My E46 has a delayed 1st-2nd shift and harsh downshift. What should I check first?'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let selectedJobId = null;
+    let activeDetailTab = 'compare';
+    let buildList = [];
+    let checkedExtras = new Set();
+    let chatHistory = [];
+    let vpicMakesLoaded = false;
+    let vpicAllMakes = [];
+    let activeCustomVehicle = '';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      const label = document.getElementById('themeText');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', !isDark);
+        moon.classList.toggle('hidden', isDark);
+      }
+      if (label) {
+        label.textContent = isDark ? 'Light' : 'Dark';
+      }
+      localStorage.setItem('e46spec_theme', theme);
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    function getActiveVehicleLabel() {
+      const sel = document.getElementById('vehicleSelect').value;
+      if (sel === '__ALL__') {
+        return activeCustomVehicle || 'Any Vehicle (Universal Lookup)';
+      }
+      return sel;
+    }
+
+    function money(n) {
+      return '$' + Number(n).toFixed(2);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function copyPageLink() {
+      copyText(window.location.href, 'Link copied for IG bio');
+    }
+
+    function populateVpicYears() {
+      const sel = document.getElementById('vpicYear');
+      if (!sel || sel.options.length > 0) return;
+      for (let y = 2026; y >= 1981; y--) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = String(y);
+        sel.appendChild(opt);
+      }
+      sel.value = '2020';
+    }
+
+    async function loadVpicMakes() {
+      if (vpicMakesLoaded) return;
+      const input = document.getElementById('vpicMakeSearch');
+      const list = document.getElementById('vpicMakeList');
+      input.placeholder = 'Loading makes from NHTSA vPIC...';
+      try {
+        const res = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmakes?format=json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        vpicAllMakes = (data.Results || [])
+          .map(r => r.Make_Name)
+          .filter(Boolean)
+          .sort((a, b) => a.localeCompare(b));
+        list.innerHTML = vpicAllMakes.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
+        vpicMakesLoaded = true;
+        input.placeholder = 'Search or select make (e.g. Honda, Toyota, BMW)...';
+      } catch (err) {
+        input.placeholder = 'Type any make (API offline)';
+        showToast('NHTSA makes load failed: ' + err.message);
+      }
+    }
+
+    function onVpicMakeInput() {
+      onVpicYearOrMakeChange();
+    }
+
+    async function onVpicYearOrMakeChange() {
+      const year = document.getElementById('vpicYear').value;
+      const make = document.getElementById('vpicMakeSearch').value.trim();
+      const modelSel = document.getElementById('vpicModel');
+
+      if (!make) {
+        modelSel.innerHTML = '<option value="">Select make first...</option>';
+        modelSel.disabled = true;
+        activeCustomVehicle = '';
+        updateVehicleNoteAndDrawer();
+        return;
+      }
+
+      modelSel.disabled = true;
+      modelSel.innerHTML = '<option value="">Loading models...</option>';
+
+      try {
+        const url = `https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(year)}?format=json`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const models = Array.from(new Set((data.Results || []).map(r => r.Model_Name).filter(Boolean))).sort((a, b) => a.locale
