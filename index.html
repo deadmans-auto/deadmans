@@ -3,195 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deadmans Auto — E46 Hub &amp; AI Diagnostic</title>
+  <title>DEADMANS AUTO — BMW E46 Build &amp; Diagnostic Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#0a0a0b",
+            panel: "#111113",
+            card: "#161619",
+            line: "#26262b",
+          },
+        },
+      },
+    };
+  </script>
   <style>
+    body {
+      background-color: #0a0a0b;
+      color: #f4f4f5;
+    }
+    .btn-solid {
+      background-color: #f4f4f5;
+      color: #09090b;
+      font-weight: 600;
+    }
+    .btn-solid:hover {
+      background-color: #e4e4e7;
+    }
     .fade-in {
-      animation: fadeIn 0.2s ease-out;
+      animation: fadeIn 0.18s ease-out;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+      from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
-  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+<body class="bg-surface text-zinc-100 min-h-screen flex flex-col antialiased">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-surface/90 backdrop-blur border-b border-line">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-sm sm:text-base font-bold tracking-tight">DEADMANS AUTO</h1>
-        <p class="text-[11px] text-zinc-400">BMW E46 Build &amp; Diagnostic Hub</p>
+        <h1 class="text-base sm:text-lg font-bold tracking-wider uppercase text-white">DEADMANS AUTO</h1>
+        <p class="text-xs text-zinc-400">BMW E46 Build &amp; Diagnostic Hub</p>
       </div>
-      <div class="flex items-center gap-2">
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
-          onclick="switchTab('links')"
           data-tab-btn="links"
-          class="px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 transition"
+          onclick="switchTab('links')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-line bg-panel text-zinc-300 hover:text-white hover:border-zinc-500 transition"
         >
           1. Links
         </button>
         <button
           type="button"
-          onclick="switchTab('build')"
           data-tab-btn="build"
-          class="px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 transition"
+          onclick="switchTab('build')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-line bg-panel text-zinc-300 hover:text-white hover:border-zinc-500 transition"
         >
           2. Build List
         </button>
         <button
           type="button"
-          onclick="switchTab('ai')"
           data-tab-btn="ai"
-          class="px-3 py-1.5 text-xs rounded-lg bg-white text-zinc-950 font-semibold transition"
+          onclick="switchTab('ai')"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm btn-solid transition"
         >
           3. AI Diagnostic
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-5">
-    <!-- TAB 1: LINKS -->
-    <section id="tab-links" class="hidden fade-in space-y-3">
-      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2">
-        <h2 class="text-sm font-bold">Quick Links</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <a
-            href="https://deadmans-auto.github.io/deadmans/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="p-3 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/60"
-          >
-            Live GitHub Pages Hub
-          </a>
-          <button
-            type="button"
-            onclick="addBuildItem('E46 Air Lift 3P Air Ride Kit')"
-            class="p-3 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/60 text-left"
-          >
-            + Add E46 Air Lift 3P Kit to Build List
-          </button>
-          <button
-            type="button"
-            onclick="addBuildItem('E46 High-Rise Pedestal Wing Spoiler')"
-            class="p-3 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/60 text-left"
-          >
-            + Add Pedestal Wing Spoiler to Build List
-          </button>
-          <button
-            type="button"
-            onclick="addBuildItem('Black & Iridescent Pearl Two-Tone Vinyl')"
-            class="p-3 rounded-lg bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/60 text-left"
-          >
-            + Add Two-Tone Vinyl to Build List
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BUILD LIST -->
-    <section id="tab-build" class="hidden fade-in space-y-3">
-      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold">E46 Build List</h2>
-          <div class="flex items-center gap-2">
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+      <!-- TAB 1: LINKS -->
+      <section id="tab-links" class="hidden fade-in space-y-4">
+        <div class="rounded-xl bg-panel border border-line p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-white">E46 Quick Resources &amp; Parts</h2>
+            <span class="text-xs text-zinc-400">E46 Platform</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <a
+              href="https://deadmans-auto.github.io/deadmans/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p-3.5 rounded-lg bg-card border border-line hover:border-zinc-500 transition flex items-center justify-between"
+            >
+              <span>Live Hub Page</span>
+              <span class="text-zinc-400">↗</span>
+            </a>
             <button
               type="button"
-              onclick="copyBuildList()"
-              class="px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700"
+              onclick="addBuildItem('Air Lift Performance 3P E46 Air Ride Kit')"
+              class="p-3.5 rounded-lg bg-card border border-line hover:border-zinc-500 transition text-left"
             >
-              Copy Build List
+              + Air Lift 3P Kit (Ride Smoothness)
             </button>
             <button
               type="button"
-              onclick="clearBuildList()"
-              class="px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 text-red-300"
+              onclick="addBuildItem('E46 Solid High-Rise Pedestal Wing Spoiler')"
+              class="p-3.5 rounded-lg bg-card border border-line hover:border-zinc-500 transition text-left"
+            >
+              + High-Rise Pedestal Wing Spoiler
+            </button>
+            <button
+              type="button"
+              onclick="addBuildItem('Black & Iridescent Pearl Two-Tone Vinyl Wrap')"
+              class="p-3.5 rounded-lg bg-card border border-line hover:border-zinc-500 transition text-left"
+            >
+              + Two-Tone Vinyl Finish
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BUILD LIST -->
+      <section id="tab-build" class="hidden fade-in space-y-4">
+        <div class="rounded-xl bg-panel border border-line p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-base font-bold text-white">Build List Notes</h2>
+            <button
+              type="button"
+              onclick="addBuildItem('Cooling System Refresh: Expansion Tank, Thermostat & Water Pump')"
+              class="px-3 py-1.5 rounded-lg text-xs border border-line bg-card hover:border-zinc-500 transition"
+            >
+              + Add Cooling Refresh
+            </button>
+          </div>
+          <div id="tabBuildItems" class="space-y-2 text-xs sm:text-sm text-zinc-300">
+            <p class="text-zinc-500">Use the quick-add buttons or drawer on the right to build your parts checklist.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AI DIAGNOSTIC CHAT -->
+      <section id="tab-ai" class="fade-in">
+        <div class="rounded-xl overflow-hidden flex flex-col bg-panel border border-line min-h-[480px]">
+          <!-- AI Header -->
+          <div class="px-4 py-3 border-b border-line flex items-center justify-between bg-card/70">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <h2 class="text-xs sm:text-sm font-bold text-white">3. AI Diagnostic</h2>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-0.5">M52TU / E46 Fault Codes, Symptoms &amp; Maintenance</p>
+            </div>
+            <button
+              type="button"
+              onclick="clearChat()"
+              class="px-3 py-1.5 rounded-lg text-xs border border-line bg-panel hover:border-zinc-500 text-zinc-200 transition"
             >
               Clear
             </button>
           </div>
-        </div>
-        <div id="drawerList" class="space-y-1.5 text-xs sm:text-sm min-h-[120px] rounded-lg bg-zinc-950 p-3 border border-zinc-800">
-          <!-- Items injected by JS -->
-        </div>
-      </div>
-    </section>
 
-    <!-- TAB 3: AI DIAGNOSTIC CHAT (GEMINI-POWERED) -->
-    <section id="tab-ai" class="fade-in">
-      <div class="rounded-xl overflow-hidden flex flex-col border border-zinc-800 bg-zinc-900 min-h-[460px]">
-        <!-- AI Terminal Header -->
-        <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <h2 class="text-xs sm:text-sm font-bold">3. AI Diagnostic</h2>
-            </div>
-            <p class="text-[11px] text-zinc-400 mt-0.5">M52TU / E46 Fault Codes, Symptoms &amp; Maintenance</p>
+          <!-- Chat Messages -->
+          <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5 max-h-[340px] bg-surface/70">
+            <!-- Messages injected by JS -->
           </div>
+
+          <!-- Quick Prompts -->
+          <div class="px-4 py-2.5 border-t border-line flex flex-wrap gap-1.5 bg-card/50">
+            <button
+              type="button"
+              onclick="sendDiagnosticMessage('E46 rough idle at cold start and vacuum leak checks')"
+              class="px-2.5 py-1 rounded-md text-xs border border-line bg-panel hover:border-zinc-500 text-zinc-200 transition"
+            >
+              Rough idle / vacuum
+            </button>
+            <button
+              type="button"
+              onclick="sendDiagnosticMessage('E46 cooling system weak points and expansion tank / thermostat checks')"
+              class="px-2.5 py-1 rounded-md text-xs border border-line bg-panel hover:border-zinc-500 text-zinc-200 transition"
+            >
+              Cooling system checks
+            </button>
+            <button
+              type="button"
+              onclick="sendDiagnosticMessage('E46 suspension clunk over bumps and control arm bushings')"
+              class="px-2.5 py-1 rounded-md text-xs border border-line bg-panel hover:border-zinc-500 text-zinc-200 transition"
+            >
+              Suspension clunk
+            </button>
+          </div>
+
+          <!-- Input Form -->
+          <form id="aiForm" class="p-3 border-t border-line flex items-center gap-2 bg-panel">
+            <input
+              id="aiInput"
+              type="text"
+              placeholder="Ask about an E46 fault code, symptom, or maintenance step..."
+              class="flex-1 px-3 py-2 rounded-lg text-xs sm:text-sm bg-surface border border-line text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
+              autocomplete="off"
+            />
+            <button
+              type="submit"
+              class="btn-solid px-4 py-2 rounded-lg text-xs sm:text-sm transition"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- Build Drawer Sidebar -->
+    <aside class="rounded-xl bg-panel border border-line flex flex-col justify-between overflow-hidden h-fit">
+      <div class="p-4 border-b border-line flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Build List Drawer</h2>
+        <span class="text-[11px] text-zinc-400">E46</span>
+      </div>
+
+      <div id="drawerList" class="flex-1 overflow-y-auto p-4 space-y-2 min-h-[160px] max-h-[320px] text-xs sm:text-sm">
+        <!-- Items injected by JS -->
+      </div>
+
+      <div class="p-5 border-t border-line space-y-2 bg-card/50">
+        <div class="flex items-center gap-2">
           <button
             type="button"
-            onclick="clearChat()"
-            class="px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700"
+            onclick="copyBuildList()"
+            class="btn-solid flex-1 py-2 px-3 rounded-lg text-xs sm:text-sm transition"
+          >
+            Copy Build List
+          </button>
+          <button
+            type="button"
+            onclick="clearBuildList()"
+            class="py-2 px-3 rounded-lg text-xs sm:text-sm border border-line bg-panel hover:border-zinc-500 text-zinc-200 transition"
           >
             Clear
           </button>
         </div>
-
-        <!-- Chat Messages -->
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-2 max-h-[320px] bg-zinc-950/60">
-          <!-- Initial greeting injected by JS -->
-        </div>
-
-        <!-- Quick Prompts -->
-        <div class="px-4 py-2 border-t border-zinc-800/80 flex flex-wrap gap-1.5 bg-zinc-900/90">
-          <button
-            type="button"
-            onclick="sendDiagnosticMessage('E46 rough idle at cold start and vacuum leak checks')"
-            class="px-2.5 py-1 text-[11px] rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
-          >
-            Rough idle / vacuum
-          </button>
-          <button
-            type="button"
-            onclick="sendDiagnosticMessage('E46 cooling system weak points and expansion tank / thermostat checks')"
-            class="px-2.5 py-1 text-[11px] rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
-          >
-            Cooling system checks
-          </button>
-          <button
-            type="button"
-            onclick="sendDiagnosticMessage('E46 suspension clunk over bumps and control arm bushings')"
-            class="px-2.5 py-1 text-[11px] rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
-          >
-            Suspension clunk
-          </button>
-        </div>
-
-        <!-- Input Form -->
-        <form id="aiDiagnosticForm" class="p-3 border-t border-zinc-800 flex items-center gap-2 bg-zinc-900">
-          <input
-            id="aiDiagnosticInput"
-            type="text"
-            placeholder="Ask about an E46 fault code, symptom, or maintenance step..."
-            class="flex-1 px-3 py-2 text-xs sm:text-sm rounded-lg bg-zinc-950 border border-zinc-700 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400"
-            autocomplete="off"
-          />
-          <button
-            type="submit"
-            class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 transition"
-          >
-            Send
-          </button>
-        </form>
       </div>
-    </section>
+    </aside>
   </main>
 
   <!-- Monochrome Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden opacity-0 transition-opacity duration-200 z-50">
-    <div class="px-4 py-2 rounded-lg bg-white text-zinc-950 text-xs font-semibold shadow-lg">
+    <div class="btn-solid px-4 py-2 rounded-lg text-xs sm:text-sm shadow-lg">
       <span id="toastText">Copied</span>
     </div>
   </div>
@@ -201,15 +259,16 @@
       const WORKER_URL = "https://deadmansauto.slinkylinkk.workers.dev";
       const MODEL_NAME = "meta-llama/Llama-3.3-70B-Instruct";
 
-      const tabMap = {
+      const sections = {
         links: document.getElementById("tab-links"),
         build: document.getElementById("tab-build"),
         ai: document.getElementById("tab-ai"),
       };
       const chatBox = document.getElementById("chatMessages");
       const drawerList = document.getElementById("drawerList");
-      const form = document.getElementById("aiDiagnosticForm");
-      const input = document.getElementById("aiDiagnosticInput");
+      const tabBuildItems = document.getElementById("tabBuildItems");
+      const aiForm = document.getElementById("aiForm");
+      const aiInput = document.getElementById("aiInput");
       const history = [];
 
       function showToast(msg) {
@@ -221,14 +280,14 @@
         clearTimeout(window.__toastTimer);
         window.__toastTimer = setTimeout(() => {
           toast.classList.add("opacity-0");
-          setTimeout(() => toast.classList.add("hidden"), 250);
-        }, 2000);
+          setTimeout(() => toast.classList.add("hidden"), 220);
+        }, 1800);
       }
 
-      window.switchTab = function (name) {
-        Object.entries(tabMap).forEach(([key, el]) => {
+      window.switchTab = function (tabName) {
+        Object.entries(sections).forEach(([key, el]) => {
           if (!el) return;
-          if (key === name) {
+          if (key === tabName) {
             el.classList.remove("hidden");
           } else {
             el.classList.add("hidden");
@@ -236,24 +295,44 @@
         });
 
         document.querySelectorAll("[data-tab-btn]").forEach((btn) => {
-          const active = btn.getAttribute("data-tab-btn") === name;
-          btn.className = active
-            ? "px-3 py-1.5 text-xs rounded-lg bg-white text-zinc-950 font-semibold transition"
-            : "px-3 py-1.5 text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 transition";
+          const isActive = btn.getAttribute("data-tab-btn") === tabName;
+          btn.className = isActive
+            ? "px-3 py-1.5 rounded-lg text-xs sm:text-sm btn-solid transition"
+            : "px-3 py-1.5 rounded-lg text-xs sm:text-sm border border-line bg-panel text-zinc-300 hover:text-white hover:border-zinc-500 transition";
         });
       };
 
-      window.addBuildItem = function (itemText) {
-        if (!drawerList || !itemText) return;
-        const line = document.createElement("div");
-        line.className = "py-1 border-b border-zinc-800/70 last:border-none";
-        line.textContent = `• ${itemText}`;
-        drawerList.appendChild(line);
+      function syncBuildViews() {
+        if (!drawerList || !tabBuildItems) return;
+        const items = Array.from(drawerList.querySelectorAll("[data-build-item]")).map((el) =>
+          el.getAttribute("data-build-item")
+        );
+        if (!items.length) {
+          tabBuildItems.innerHTML =
+            '<p class="text-zinc-500">Use the quick-add buttons or drawer on the right to build your parts checklist.</p>';
+          return;
+        }
+        tabBuildItems.innerHTML = items
+          .map((txt) => `<div class="p-2.5 rounded-lg bg-card border border-line">• ${txt}</div>`)
+          .join("");
+      }
+
+      window.addBuildItem = function (label) {
+        const clean = (label || "").trim();
+        if (!clean || !drawerList) return;
+        const row = document.createElement("div");
+        row.setAttribute("data-build-item", clean);
+        row.className = "py-1.5 px-2.5 rounded-lg bg-card border border-line text-zinc-200";
+        row.textContent = `• ${clean}`;
+        drawerList.appendChild(row);
+        drawerList.scrollTop = drawerList.scrollHeight;
+        syncBuildViews();
         showToast("Added to build list");
       };
 
       window.copyBuildList = function () {
-        const text = drawerList ? drawerList.innerText.trim() : "";
+        if (!drawerList) return;
+        const text = drawerList.innerText.trim();
         if (!text) {
           showToast("Build list is empty");
           return;
@@ -265,6 +344,7 @@
 
       window.clearBuildList = function () {
         if (drawerList) drawerList.innerHTML = "";
+        syncBuildViews();
         showToast("Cleared");
       };
 
@@ -292,7 +372,7 @@
           chatBox.innerHTML = "";
           appendMessage(
             "AI",
-            "E46 diagnostic chat cleared. Ask about fault codes, symptoms, or maintenance."
+            "E46 diagnostic assistant ready. Enter a fault code or symptom to get started."
           );
         }
       };
@@ -352,11 +432,11 @@
         }
       };
 
-      if (form && input) {
-        form.addEventListener("submit", (e) => {
+      if (aiForm && aiInput) {
+        aiForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          const val = input.value;
-          input.value = "";
+          const val = aiInput.value;
+          aiInput.value = "";
           window.sendDiagnosticMessage(val);
         });
       }
