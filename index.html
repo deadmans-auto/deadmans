@@ -62,12 +62,11 @@
 </head>
 <body class="min-h-screen">
   <div class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- Top Header -->
     <header class="card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
         <div class="flex items-center gap-2">
           <span class="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded btn-solid font-bold">SPEC ENGINE</span>
-          <span class="text-xs font-mono text-sec">ALL MAKES &amp; MODELS · VPIC + AI</span>
+          <span class="text-xs font-mono text-sec">EVERYDAY MAKES · VPIC + AI</span>
         </div>
         <h1 class="text-xl sm:text-2xl font-black tracking-tight mt-1">Universal Diagnostics &amp; Parts</h1>
       </div>
@@ -77,7 +76,6 @@
         </button>
       </div>
     </header>
-    <!-- Vehicle Selector + Live Silhouette Preview -->
     <section class="card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div>
@@ -89,25 +87,63 @@
             <option value="2004 BMW 330Ci E46">2004 BMW 330Ci E46</option>
             <option value="2003 BMW M3 E46 S54">2003 BMW M3 E46 (S54)</option>
             <option value="2018 BMW 440i F32 B58">2018 BMW 440i F32 (B58)</option>
-            <option value="2015 Lexus IS 350">2015 Lexus IS 350</option>
-            <option value="2019 Toyota RAV4 SUV">2019 Toyota RAV4 (SUV)</option>
+            <option value="2018 Honda Civic">2018 Honda Civic</option>
+            <option value="2020 Toyota Camry">2020 Toyota Camry</option>
+            <option value="2019 Ford F-150">2019 Ford F-150</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Year (NHTSA vPIC)</label>
-          <input id="vpicYearInput" type="number" min="1981" max="2027" placeholder="e.g. 2016" onchange="handleVpicYearOrMakeChange()" class="w-full rounded-lg px-3 py-2 text-xs elevated border border-line" />
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Year</label>
+          <input id="vpicYearInput" type="number" min="1981" max="2027" placeholder="e.g. 2018" onchange="handleVpicYearOrMakeChange()" class="w-full rounded-lg px-3 py-2 text-xs elevated border border-line" />
         </div>
 
         <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Make (All Brands)</label>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Make (Everyday Brands + All)</label>
           <select id="vpicMakeSelect" onchange="handleVpicYearOrMakeChange()" class="w-full rounded-lg px-3 py-2 text-xs elevated border border-line">
-            <option value="">Loading all makes...</option>
+            <option value="">Select Make...</option>
+            <optgroup id="popularMakesGroup" label="Everyday Car Brands">
+              <option value="ACURA">Acura</option>
+              <option value="AUDI">Audi</option>
+              <option value="BMW">BMW</option>
+              <option value="BUICK">Buick</option>
+              <option value="CADILLAC">Cadillac</option>
+              <option value="CHEVROLET">Chevrolet</option>
+              <option value="CHRYSLER">Chrysler</option>
+              <option value="DODGE">Dodge</option>
+              <option value="FORD">Ford</option>
+              <option value="GENESIS">Genesis</option>
+              <option value="GMC">GMC</option>
+              <option value="HONDA">Honda</option>
+              <option value="HYUNDAI">Hyundai</option>
+              <option value="INFINITI">Infiniti</option>
+              <option value="JAGUAR">Jaguar</option>
+              <option value="JEEP">Jeep</option>
+              <option value="KIA">Kia</option>
+              <option value="LAND ROVER">Land Rover</option>
+              <option value="LEXUS">Lexus</option>
+              <option value="LINCOLN">Lincoln</option>
+              <option value="MAZDA">Mazda</option>
+              <option value="MERCEDES-BENZ">Mercedes-Benz</option>
+              <option value="MINI">MINI</option>
+              <option value="MITSUBISHI">Mitsubishi</option>
+              <option value="NISSAN">Nissan</option>
+              <option value="PORSCHE">Porsche</option>
+              <option value="RAM">Ram</option>
+              <option value="SUBARU">Subaru</option>
+              <option value="TESLA">Tesla</option>
+              <option value="TOYOTA">Toyota</option>
+              <option value="VOLKSWAGEN">Volkswagen</option>
+              <option value="VOLVO">Volvo</option>
+            </optgroup>
+            <optgroup id="allMakesGroup" label="All NHTSA Makes">
+              <option value="" disabled>Loading full list...</option>
+            </optgroup>
           </select>
         </div>
 
         <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Model (vPIC or Custom)</label>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-sec mb-1">Model</label>
           <select id="vpicModelSelect" onchange="onVpicModelChange()" class="w-full rounded-lg px-3 py-2 text-xs elevated border border-line">
             <option value="">Pick make first</option>
           </select>
@@ -115,13 +151,12 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2">
-        <input id="vpicCustomModelInput" type="text" placeholder="Type any custom model/trim if not listed (e.g. Civic Si, F-150 XLT, A4 Quattro)..." oninput="onVpicModelChange()" class="flex-1 rounded-lg px-3 py-2 text-xs elevated border border-line" />
+        <input id="vpicCustomModelInput" type="text" placeholder="Type any model/trim (e.g. Accord Sport, RAV4, Silverado 1500, Altima)..." oninput="onVpicModelChange()" class="flex-1 rounded-lg px-3 py-2 text-xs elevated border border-line" />
         <button type="button" onclick="resetVehicleToAll()" class="btn-outline px-3.5 py-2 rounded-lg text-xs font-mono uppercase">
           Reset All
         </button>
       </div>
 
-      <!-- Dynamic Car Preview Card -->
       <div id="vehiclePreviewCard" class="rounded-xl p-3.5 elevated border border-line flex items-center gap-4">
         <div id="vehicleSvgWrap" class="w-28 h-14 shrink-0 flex items-center justify-center rounded-lg card p-1.5"></div>
         <div class="min-w-0 flex-1">
@@ -135,7 +170,6 @@
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
     <nav class="flex flex-wrap gap-2">
       <button id="tab-parts" type="button" onclick="switchTab('parts')" class="btn-solid px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase">
         Parts &amp; Fixes
@@ -148,7 +182,6 @@
       </button>
     </nav>
 
-    <!-- Tab 1: Parts & Fixes -->
     <section id="panel-parts" class="space-y-4">
       <div class="flex flex-col sm:flex-row gap-3 justify-between">
         <input id="partsSearch" type="text" oninput="renderPartsGrid()" placeholder="Search part, symptom, or code..." class="w-full sm:max-w-sm rounded-lg px-3 py-2 text-xs card" />
@@ -160,13 +193,11 @@
       </div>
     </section>
 
-    <!-- Tab 2: Troubleshooting -->
     <section id="panel-troubleshoot" class="hidden space-y-4">
       <input id="symptomSearch" type="text" oninput="renderSymptoms()" placeholder="Search symptom, noise, or fault..." class="w-full sm:max-w-sm rounded-lg px-3 py-2 text-xs card" />
       <div id="symptomsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- Tab 3: AI Diagnostic -->
     <section id="panel-ai" class="hidden">
       <div class="card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2 pb-2 border-b border-line">
@@ -186,11 +217,27 @@
       </div>
     </section>
   </div>
-    <script>
+  <script>
     const AI_WORKER_URL = 'https://deadmansauto.slinkylinkk.workers.dev';
     const AI_MODEL = 'meta-llama/Llama-3.3-70B-Instruct';
 
-    const CATEGORIES = ['All', 'Cooling', 'Ignition & Fuel', 'Suspension', 'Brakes'];
+    const NORMAL_CAR_MAKES = [
+      'ACURA', 'AUDI', 'BMW', 'BUICK', 'CADILLAC', 'CHEVROLET', 'CHRYSLER',
+      'DODGE', 'FORD', 'GENESIS', 'GMC', 'HONDA', 'HYUNDAI', 'INFINITI',
+      'JAGUAR', 'JEEP', 'KIA', 'LAND ROVER', 'LEXUS', 'LINCOLN', 'MAZDA',
+      'MERCEDES-BENZ', 'MINI', 'MITSUBISHI', 'NISSAN', 'PORSCHE', 'RAM',
+      'SUBARU', 'TESLA', 'TOYOTA', 'VOLKSWAGEN', 'VOLVO'
+    ];
+
+    const CATEGORIES = [
+      'All',
+      'Cooling',
+      'Ignition & Fuel',
+      'Suspension',
+      'Brakes',
+      'Belts & Charging',
+      'Emissions & Intake'
+    ];
 
     const E46_JOBS = [
       {
@@ -200,7 +247,7 @@
         priceRange: '$280 - $540',
         difficulty: 'Moderate · 3-4 hrs',
         symptom: 'Coolant seepage, fluctuating temp gauge, or brittle expansion tank/hoses.',
-        oem: ['11517527799', '17117573781', '11537511580'],
+        oem: ['11517527799', '17117573781', 'P0128'],
         vehicles: ['ALL']
       },
       {
@@ -210,7 +257,7 @@
         priceRange: '$140 - $290',
         difficulty: 'Beginner · 1-2 hrs',
         symptom: 'Rough cold start, hesitation under load, or cylinder misfire fault codes.',
-        oem: ['12137594937', 'P0300-P0306'],
+        oem: ['12137594937', 'P0300', 'P0301-P0306'],
         vehicles: ['ALL']
       },
       {
@@ -224,6 +271,16 @@
         vehicles: ['ALL']
       },
       {
+        id: 'wheel-bearing-hub',
+        category: 'Suspension',
+        title: 'Wheel Bearing & Hub Assembly',
+        priceRange: '$95 - $240',
+        difficulty: 'Intermediate · 1.5-2.5 hrs',
+        symptom: 'Speed-dependent humming, growling, or roaring that changes when turning.',
+        oem: ['31226757024', 'ABS-SPEED'],
+        vehicles: ['ALL']
+      },
+      {
         id: 'rotors-pads',
         category: 'Brakes',
         title: 'Front Rotors, Pads & Wear Sensor',
@@ -231,6 +288,56 @@
         difficulty: 'Beginner-Int · 1.5-2.5 hrs',
         symptom: 'Brake pedal pulsation, squealing wear indicators, or longer stopping distance.',
         oem: ['34116855006', '34116761244'],
+        vehicles: ['ALL']
+      },
+      {
+        id: 'brake-fluid-flush',
+        category: 'Brakes',
+        title: 'Brake Fluid Flush & Caliper Slide Service',
+        priceRange: '$45 - $110',
+        difficulty: 'Beginner · 1-1.5 hrs',
+        symptom: 'Spongy pedal feel, dark moisture-heavy fluid, or uneven pad wear.',
+        oem: ['DOT4-LV', 'CALIPER-LUBE'],
+        vehicles: ['ALL']
+      },
+      {
+        id: 'serpentine-belt-tensioner',
+        category: 'Belts & Charging',
+        title: 'Serpentine Belts, Pulleys & Tensioner',
+        priceRange: '$85 - $290',
+        difficulty: 'Beginner-Int · 1-2 hrs',
+        symptom: 'Belt squeal on startup, chirp at idle, or cracked/frayed accessory belt ribs.',
+        oem: ['11281427252', '11287838797'],
+        vehicles: ['ALL']
+      },
+      {
+        id: 'battery-charging-check',
+        category: 'Belts & Charging',
+        title: 'Battery, Terminals & Alternator Output Fix',
+        priceRange: '$130 - $420',
+        difficulty: 'Beginner-Int · 1-2 hrs',
+        symptom: 'Slow cranking, dim lights at idle, or battery warning light under load.',
+        oem: ['12.6V-REST', '13.8-14.4V-CHG'],
+        vehicles: ['ALL']
+      },
+      {
+        id: 'intake-vacuum-evap',
+        category: 'Emissions & Intake',
+        title: 'Intake Boots, Vacuum Lines & EVAP Leak Fix',
+        priceRange: '$40 - $180',
+        difficulty: 'Beginner · 1-2 hrs',
+        symptom: 'Lean codes, wandering idle trims, or fuel vapor smell/EVAP fault codes.',
+        oem: ['P0171', 'P0455', 'MAF-CLEAN'],
+        vehicles: ['ALL']
+      },
+      {
+        id: 'o2-exhaust-catalyst',
+        category: 'Emissions & Intake',
+        title: 'O2 Sensor & Exhaust Leak Inspection',
+        priceRange: '$90 - $320',
+        difficulty: 'Intermediate · 1-2.5 hrs',
+        symptom: 'Catalyst efficiency codes, sluggish throttle, or ticking exhaust leak near manifold.',
+        oem: ['P0420', 'O2-BANK1'],
         vehicles: ['ALL']
       }
     ];
@@ -240,8 +347,8 @@
         id: 'sym-misfire',
         severity: 'CRITICAL',
         symptom: 'Rough Idle & Hesitation Under Throttle',
-        cause: 'Worn ignition coils/plugs, unmetered air/vacuum leak, or fuel delivery drop.',
-        check: 'Scan for misfire codes, inspect intake boots for cracks, and check live fuel trims.',
+        cause: 'Worn ignition coils/plugs, intake/vacuum air leak, or fuel pressure drop.',
+        check: 'Check for misfire codes, inspect intake boots for cracks, and watch live fuel trims.',
         fixJobId: 'ignition-tuneup',
         aiPrompt: 'Diagnose rough idle and throttle hesitation with misfire risk on my selected vehicle.',
         vehicles: ['ALL']
@@ -250,8 +357,8 @@
         id: 'sym-clunk',
         severity: 'MODERATE',
         symptom: 'Front End Clunk Over Bumps / Shimmy',
-        cause: 'Worn control arm bushings, ball joints, sway bar links, or tire/wheel balance issue.',
-        check: 'Pry bushings/ball joints with wheel off ground and check for uneven inner/outer tire wear.',
+        cause: 'Worn control arm bushings, ball joints, sway bar links, or wheel/tire imbalance.',
+        check: 'Lift the corner safely, pry bushings/ball joints, and check tires for uneven wear.',
         fixJobId: 'front-control-arms',
         aiPrompt: 'Walk through checking front control arm bushings, ball joints, and steering shimmy.',
         vehicles: ['ALL']
@@ -260,10 +367,60 @@
         id: 'sym-temp',
         severity: 'CRITICAL',
         symptom: 'Temperature Climbing or Coolant Loss',
-        cause: 'Weak thermostat, failing water pump impeller, cracked reservoir/radiator, or trapped air.',
-        check: 'Pressure-test cooling system cold and verify heater blows hot air at operating temp.',
+        cause: 'Thermostat stuck open/closed, weak water pump, leaking tank/hose, or trapped air.',
+        check: 'Pressure-test cooling system cold, check for coolant residue, and verify cabin heat.',
         fixJobId: 'cooling-overhaul',
         aiPrompt: 'Give me a step-by-step cooling pressure test and bleed checklist for this vehicle.',
+        vehicles: ['ALL']
+      },
+      {
+        id: 'sym-bearing-hum',
+        severity: 'MODERATE',
+        symptom: 'Humming or Growling Noise That Changes With Speed',
+        cause: 'Worn wheel bearing/hub assembly, cupped tire tread, or rubbing brake shield.',
+        check: 'Listen as speed rises and weave gently left/right on a safe road to see if pitch shifts.',
+        fixJobId: 'wheel-bearing-hub',
+        aiPrompt: 'How do I pinpoint a bad wheel bearing vs. tire noise on my selected vehicle?',
+        vehicles: ['ALL']
+      },
+      {
+        id: 'sym-brake-shake',
+        severity: 'CRITICAL',
+        symptom: 'Steering Shake or Pedal Pulsation When Braking',
+        cause: 'Uneven rotor thickness/pad transfer, seized caliper slide pins, or loose front bushings.',
+        check: 'Note whether vibration is felt in the steering wheel (front) or seat/floor (rear) under braking.',
+        fixJobId: 'rotors-pads',
+        aiPrompt: 'Help me troubleshoot brake vibration/pulsation and check calipers and rotors properly.',
+        vehicles: ['ALL']
+      },
+      {
+        id: 'sym-belt-squeal',
+        severity: 'MODERATE',
+        symptom: 'Squealing or Chirping From Under the Hood',
+        cause: 'Glazed/worn serpentine belt, weak belt tensioner, or noisy idler/alternator pulley.',
+        check: 'Inspect belt ribs for glazing/cracks and listen away from moving parts for pulley noise.',
+        fixJobId: 'serpentine-belt-tensioner',
+        aiPrompt: 'Walk me through diagnosing serpentine belt squeal, tensioner wear, and pulley noise.',
+        vehicles: ['ALL']
+      },
+      {
+        id: 'sym-charging-dim',
+        severity: 'CRITICAL',
+        symptom: 'Slow Crank, Dim Lights, or Battery Light On',
+        cause: 'Weak battery, corroded ground/terminal connections, or failing alternator/belt drive.',
+        check: 'Test resting battery voltage (~12.6V) and running charging voltage (~13.8V–14.4V).',
+        fixJobId: 'battery-charging-check',
+        aiPrompt: 'Give me a quick multimeter battery and alternator charging test for my selected vehicle.',
+        vehicles: ['ALL']
+      },
+      {
+        id: 'sym-lean-evap',
+        severity: 'MODERATE',
+        symptom: 'Lean / EVAP Check Engine Light or Gas Smell',
+        cause: 'Unmetered air leak after MAF, dirty MAF sensor, loose/cracked gas cap, or stuck EVAP valve.',
+        check: 'Check the gas cap seal first, inspect intake ducting, and review short/long-term fuel trims.',
+        fixJobId: 'intake-vacuum-evap',
+        aiPrompt: 'How should I troubleshoot lean fuel trims and EVAP leaks before buying parts?',
         vehicles: ['ALL']
       }
     ];
@@ -345,7 +502,7 @@
     }
 
     function detectCarShape(combinedLower) {
-      if (/(suv|crossover|rx|nx|gx|lx|x3|x5|x7|rav4|highlander|cr-v|pilot|tahoe|suburban|wrangler|bronco|cayenne|macan|q5|q7|gle|gls|explorer|expedition|4runner)/.test(combinedLower)) {
+      if (/(suv|crossover|rx|nx|gx|lx|x3|x5|x7|rav4|highlander|cr-v|pilot|tahoe|suburban|wrangler|bronco|cayenne|macan|q5|q7|gle|gls|explorer|expedition|4runner|f-150|silverado|ram)/.test(combinedLower)) {
         return 'suv';
       }
       if (/(m3|m4|440i|b58|s54|corvette|mustang|camaro|supra|brz|86|gt-r|911|coupe|sport)/.test(combinedLower)) {
@@ -586,17 +743,22 @@
     }
 
     async function loadNhtsaMakes() {
-      const sel = document.getElementById('vpicMakeSelect');
-      if (!sel) return;
+      const allGroup = document.getElementById('allMakesGroup');
+      if (!allGroup) return;
       try {
         const res = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/getallmakes?format=json');
         const data = await res.json();
-        const makes = [...new Set((data.Results || []).map(r => r.Make_Name).filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b));
-        sel.innerHTML = '<option value="">Select Make (All Brands)</option>' +
-          makes.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        const popularSet = new Set(NORMAL_CAR_MAKES.map(m => m.toUpperCase()));
+        const otherMakes = [...new Set(
+          (data.Results || [])
+            .map(r => (r.Make_Name || '').trim())
+            .filter(name => name && !popularSet.has(name.toUpperCase()))
+        )].sort((a, b) => a.localeCompare(b));
+        allGroup.innerHTML = otherMakes
+          .map(make => `<option value="${escapeHtml(make.toUpperCase())}">${escapeHtml(make)}</option>`)
+          .join('');
       } catch (_) {
-        sel.innerHTML = '<option value="">Offline — type make/model below</option>';
+        allGroup.innerHTML = '<option value="" disabled>Offline — everyday brands &amp; custom model still work</option>';
       }
     }
 
@@ -716,7 +878,9 @@
     renderPartsGrid();
     renderSymptoms();
     loadNhtsaMakes();
-    appendAiMessage('assistant', 'Ready. Pick any vehicle preset, NHTSA year/make/model, or custom model above—every tab and prompt tracks your active car.');
+    appendAiMessage('assistant', 'Ready. Pick any everyday brand, preset, NHTSA year/make/model, or custom model above—every tab and prompt tracks your active car.');
   </script>
 </body>
 </html>
+
+
